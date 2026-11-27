@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorbuster — Black Friday 2026 deal finder</title>
+<meta name="description" content="34 real Black Friday 2026 deals, every price checked Nov 28, 2026, with an honest verdict on whether each one is really a deal.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="dateline">Friday, November 28, 2026 · Black Friday weekend</p>
+    <h1>Doorbuster</h1>
+    <p class="tagline">The Black Friday deal finder. Every price checked today, every discount worked out from the real list price — and an honest verdict on whether it is actually a deal.</p>
+    <p class="masthead-meta"><span id="deal-count">34 deals</span> · 6 stores · Prices checked <strong>Nov 28, 2026</strong></p>
+  </div>
+</header>
+
+<div class="ticker" role="note">
+  <span class="ticker-label">Best right now</span>
+  <span class="ticker-items" id="ticker-items"></span>
+</div>
+
+<main>
+  <section class="finder" aria-label="Find a deal">
+    <div class="finder-row">
+      <label class="search-wrap">
+        <span class="field-label">Search</span>
+        <input id="q" type="search" placeholder="Try “OLED”, “AirPods”, “Dyson”… " autocomplete="off">
+      </label>
+      <label>
+        <span class="field-label">Store</span>
+        <select id="store">
+          <option value="">All stores</option>
+        </select>
+      </label>
+      <label>
+        <span class="field-label">At least</span>
+        <select id="mindisc">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>
+        <span class="field-label">Sort by</span>
+        <select id="sort">
+          <option value="discount">Biggest discount</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="price-asc">Lowest price</option>
+          <option value="price-desc">Highest price</option>
+          <option value="verdict">Best verdict first</option>
+        </select>
+      </label>
+    </div>
+    <div class="finder-row chips-row">
+      <div class="chips" id="cat-chips" role="group" aria-label="Category"></div>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="only-newlow"> New lows only</label>
+        <label class="toggle"><input type="checkbox" id="only-watch"> My watchlist (<span id="watch-count">0</span>)</label>
+      </div>
+    </div>
+    <p class="result-line" id="result-line"></p>
+  </section>
+
+  <section class="top3" aria-label="Best deals of the day">
+    <h2>Best of the day</h2>
+    <div class="top3-grid" id="top3"></div>
+  </section>
+
+  <section class="deals" aria-label="All deals">
+    <h2 id="deals-heading">All deals</h2>
+    <ul class="deal-list" id="deal-list"></ul>
+    <p class="empty" id="empty" hidden>No deals match that. Loosen a filter or clear the search.</p>
+  </section>
+
+  <section class="compare" id="compare" aria-label="Same product, two stores">
+    <h2>Same product, two stores</h2>
+    <p class="section-note">We checked the same item at two stores. The cheaper one wins — and the gap is real money.</p>
+    <div class="compare-list" id="compare-list"></div>
+  </section>
+
+  <section class="how" aria-label="How we check prices">
+    <h2>How we check a price</h2>
+    <p>Every deal on this page was read from the store's own Black Friday sale or from a deals source that names the store, on <strong>Nov 28, 2026</strong>. The “was” price is the retailer's own list or comparable value as the source reported it, and the discount is worked out from those two numbers — never typed in by hand.</p>
+    <p>Our verdict is the point of the page. <strong>New low</strong> means a price tracker says it is the lowest ever for that listing — only one deal here earns it. <strong>Strong price</strong> is a big genuine cut. <strong>Routine sale</strong> is a real discount, but small or seen before. <strong>Was cheaper</strong> means the item sold for less before, and we say so instead of cheering the discount.</p>
+    <p>Prices move and stock runs out, especially on doorbusters — Best Buy's end Saturday, Nov 28; Walmart's and Target's sales end Sunday, Nov 29; Amazon's runs through Cyber Monday, Nov 30. Always check the price on the store page before you buy.</p>
+    <p class="sources-note">Sources: The Shortcut, 9to5Mac, CNN Underscored, TradingView / Benzinga, FINCHANNEL, PC Guide, Analytics Insight, TechResearchOnline, PopSci, ComicBook, NerdSnack — all Nov 24–27, 2026, re-checked Nov 28.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Doorbuster — an independent Black Friday 2026 deal finder. Not affiliated with any store. Prices in US dollars, checked Nov 28, 2026.</p>
+</footer>
+</body>
+</html>
