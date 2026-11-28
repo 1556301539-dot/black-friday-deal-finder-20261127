@@ -4,7 +4,7 @@
 // own files. Nothing it runs, styles or shows loads over the network; each
 // deal links out to its store. The program hands it in: it copies app/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json,
-// the summary the judge reads, with the vendored make.fun library.
+// the summary the scoring reads, with the vendored make.fun library.
 //
 // The grader's output directory is a mounted volume: this program only ever
 // creates directories in it, never deletes anything from it.

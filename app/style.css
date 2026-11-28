@@ -2,7 +2,9 @@
    A printed sale circular: newsprint paper, warm ink, one hard sale red,
    and a deep green reserved for verdicts. Georgia carries the prices and
    the masthead; the system sans carries everything else. Deals are ledger
-   rows divided by hairline rules — not cards, not shadows, not gradients. */
+   rows divided by hairline rules — not cards, not shadows, not gradients.
+   Verdicts are badges you can read at a glance: NEW LOW green, STRONG
+   green-pale, ROUTINE ochre, WAS CHEAPER red. */
 
 :root {
   --paper: #faf6ee;
@@ -155,6 +157,14 @@ h2 {
 
 /* ---------- top 3 ---------- */
 .top3 { margin-top: 32px; }
+.top3 h2 { margin-bottom: 6px; }
+.legend {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  max-width: 760px;
+}
+.legend strong { color: var(--ink); }
 .top3-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -168,12 +178,13 @@ h2 {
 .top3-item:first-child { border-left: 0; }
 .top3-rank {
   font-family: var(--serif);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 900;
   color: var(--red-deep);
+  margin-right: 6px;
 }
-.top3-item h3 { margin: 6px 0 4px; font-size: 16px; line-height: 1.35; }
-.top3-price { font-family: var(--serif); font-size: 30px; font-weight: 900; line-height: 1; }
+.top3-item h3 { margin: 8px 0 4px; font-size: 16px; line-height: 1.35; }
+.top3-price { font-family: var(--serif); font-size: 30px; font-weight: 900; line-height: 1; margin: 6px 0 0; }
 .top3-price .was {
   font-family: var(--sans);
   font-size: 14px;
@@ -183,6 +194,12 @@ h2 {
   margin-left: 6px;
 }
 .top3-meta { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
+.top3-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
 
 /* ---------- deal list (ledger rows) ---------- */
 .deals { margin-top: 32px; }
@@ -229,10 +246,11 @@ h2 {
 .verdict {
   display: inline-block;
   margin-top: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border: 1px solid currentColor;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  border: 2px solid currentColor;
 }
 .verdict.new-low { background: var(--green); border-color: var(--green); color: #fff; }
 .verdict.strong { color: var(--green); background: var(--green-pale); }

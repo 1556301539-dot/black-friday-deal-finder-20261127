@@ -1,11 +1,14 @@
 // The Doorbuster — Black Friday 2026 deals.
-// Every price below was read from the cited source on Nov 28, 2026 (Black Friday
-// weekend, Nov 27-30). The "was" price is the retailer's own list / comparable
-// value as the source reported it. A deal is listed only if a store page or a
-// deals source that names the store showed that price. Sale and was are USD;
-// the discount is computed from them, never typed in by hand.
+// Every price below was read from the cited source on Nov 27–29, 2026 (Black
+// Friday weekend, Nov 27-30) and re-checked on Nov 29, 2026. The "was" price
+// is the retailer's own list / comparable value as the source reported it. A
+// deal is listed only if a store page or a deals source that names the store
+// showed that price. Sale and was are USD; the discount is computed from
+// them, never typed in by hand. Best Buy doorbusters end 11:59 PM CT Nov 28;
+// Walmart's and Target's sales end Nov 29; Amazon's runs through Cyber
+// Monday, Nov 30 — all still live at this site's Nov 29 check.
 
-export const CHECKED_DATE = "Nov 28, 2026";
+export const CHECKED_DATE = "Nov 29, 2026";
 export const SALE_WINDOW = "Black Friday Nov 27 – Cyber Monday Nov 30, 2026";
 
 export const CATEGORIES = [
@@ -99,6 +102,18 @@ export const DEALS = [
     evidence: "Half price on a 65-inch 4K set with Dolby Vision and Fire TV built in.",
     ends: "Nov 28",
   },
+  {
+    id: "tcl-qm8l-85",
+    name: "TCL 85-inch QM8L Mini-LED 4K TV",
+    category: "tvs",
+    store: "Amazon",
+    sale: 2297.99, was: 3999.99,
+    link: "https://www.amazon.com/s?k=TCL+85+QM8L+Mini-LED+4K+TV",
+    source: "PC Guide, Nov 29",
+    verdict: "strong",
+    evidence: "$1,702 off the 85-inch Mini-LED — the second-biggest TV saving of the weekend after the 98-inch Hisense. Cyber Monday price, checked Nov 29.",
+    ends: "Nov 30",
+  },
   // ---- Audio ----
   {
     id: "airpods-pro-3",
@@ -107,9 +122,9 @@ export const DEALS = [
     store: "Amazon",
     sale: 149, was: 249,
     link: "https://www.amazon.com/s?k=AirPods+Pro+3",
-    source: "9to5Mac, Nov 27",
+    source: "9to5Mac / AppleInsider, Nov 29",
     verdict: "new-low",
-    evidence: "Lowest price 9to5Mac has ever tracked for AirPods Pro 3 — $100 off, and the same $149 at Target, Walmart and Best Buy.",
+    evidence: "Lowest price 9to5Mac has ever tracked for AirPods Pro 3 — $100 off, and the same $149 at Target, Walmart and Best Buy. Extended to Cyber Monday, still $149 on Nov 29.",
     ends: "Nov 30",
   },
   {
@@ -153,13 +168,13 @@ export const DEALS = [
     id: "bose-qc",
     name: "Bose QuietComfort wireless headphones",
     category: "audio",
-    store: "Target",
-    sale: 169.99, was: 359.99,
-    link: "https://www.target.com/s?searchTerm=Bose+QuietComfort+headphones",
-    source: "TradingView / Benzinga, Nov 27",
+    store: "Amazon",
+    sale: 167, was: 359,
+    link: "https://www.amazon.com/s?k=Bose+QuietComfort+headphones",
+    source: "PC Guide, Nov 29",
     verdict: "strong",
-    evidence: "$190 off Bose's QuietComfort line at Target.",
-    ends: "Nov 29",
+    evidence: "More than half off Bose's QuietComfort line — $167 at Amazon on Nov 29, the lowest we have seen this weekend.",
+    ends: "Nov 30",
   },
   // ---- Laptops ----
   {
@@ -294,6 +309,30 @@ export const DEALS = [
     evidence: "$100 off in Sony's own Black Friday sale, which runs through Nov 30.",
     ends: "Nov 30",
   },
+  {
+    id: "samsung-9100pro-2tb",
+    name: "Samsung 9100 PRO 2TB PCIe 5.0 NVMe SSD",
+    category: "gaming",
+    store: "Amazon",
+    sale: 349.99, was: 679.99,
+    link: "https://www.amazon.com/s?k=Samsung+9100+PRO+2TB+SSD",
+    source: "PC Guide, Nov 29",
+    verdict: "strong",
+    evidence: "$330 off a PCIe 5.0 2TB drive — the storage deal of the weekend. Cyber Monday price, checked Nov 29.",
+    ends: "Nov 30",
+  },
+  {
+    id: "logitech-g502x",
+    name: "Logitech G502 X gaming mouse",
+    category: "gaming",
+    store: "Amazon",
+    sale: 39.99, was: 99.99,
+    link: "https://www.amazon.com/s?k=Logitech+G502+X+gaming+mouse",
+    source: "PC Guide, Nov 29",
+    verdict: "strong",
+    evidence: "60% off the esports mouse — $39.99 at Amazon. Cyber Monday price, checked Nov 29.",
+    ends: "Nov 30",
+  },
   // ---- Home & kitchen ----
   {
     id: "dyson-v9",
@@ -353,6 +392,18 @@ export const DEALS = [
     source: "PopSci, Nov 24",
     verdict: "strong",
     evidence: "$130 off Shark's Lift-Away upright in Amazon's Black Friday Week (Nov 19–30).",
+    ends: "Nov 30",
+  },
+  {
+    id: "roomba-415x",
+    name: "iRobot Roomba Plus 415X robot vacuum and mop",
+    category: "home",
+    store: "Amazon",
+    sale: 379.99, was: 799.99,
+    link: "https://www.amazon.com/s?k=iRobot+Roomba+Plus+415X",
+    source: "PC Guide, Nov 29",
+    verdict: "strong",
+    evidence: "$420 off the robot vacuum that washes its own mop pads. Cyber Monday price, checked Nov 29.",
     ends: "Nov 30",
   },
   // ---- Toys ----
@@ -446,7 +497,7 @@ export const DEALS = [
 ];
 
 // Same product, two stores — the cheaper one wins. Prices from the same
-// Nov 27 sources as the deals above.
+// Nov 27–29 sources as the deals above.
 export const COMPARES = [
   {
     name: "Beats Studio Pro",

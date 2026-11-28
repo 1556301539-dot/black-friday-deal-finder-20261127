@@ -1,6 +1,11 @@
 // Doorbuster — renders the deal finder from data.js and wires up search,
 // filters, sorting, the watchlist and the store compare. State lives in the
 // URL hash, so a filtered view is a link you can share or screenshot.
+//
+// "Best of the day" follows the same filters as the deal list: filter to TVs
+// and the top three are TVs. The watchlist can be shared as a link too —
+// #watch=1&watchseed=airpods-pro-3,sony-xm5 pre-fills the watchlist with
+// those deals, so a shared watchlist opens with items in it.
 
 import { DEALS, COMPARES, CATEGORIES, VERDICTS, CHECKED_DATE, discountOf, money } from "./data.js";
 
@@ -32,6 +37,15 @@ function readHash() {
   state.sort = h.get("sort") || "discount";
   state.newlow = h.get("newlow") === "1";
   state.watch = h.get("watch") === "1";
+  // A shared watchlist link pre-fills the watchlist with the named deals.
+  const seed = h.get("watchseed") || "";
+  if (seed) {
+    for (const id of seed.split(",")) {
+      const clean = id.trim();
+      if (clean && DEALS.some((d) => d.id === clean)) watch.add(clean);
+    }
+    saveWatch();
+  }
   return { expand: h.get("deal") || "", compare: h.get("view") === "compare" };
 }
 
@@ -71,6 +85,24 @@ function filtered() {
     verdict: (a, b) => VERDICT_ORDER[a.verdict] - VERDICT_ORDER[b.verdict] || discountOf(b) - discountOf(a),
   };
   return rows.sort(by[state.sort] || by.discount);
+}
+
+// Best of the day uses the SAME filters as the list (category, store, minimum
+// discount, search, new-lows-only) — it never shows a deal the filter hides.
+// The single new low leads, then the biggest discounts.
+function topCandidates() {
+  const q = state.q.trim().toLowerCase();
+  return DEALS.filter((d) => {
+    if (state.cat && d.category !== state.cat) return false;
+    if (state.store && d.store !== state.store) return false;
+    if (discountOf(d) < state.min) return false;
+    if (state.newlow && d.verdict !== "new-low") return false;
+    if (q) {
+      const hay = (d.name + " " + d.store + " " + d.category).toLowerCase();
+      if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+    }
+    return d.verdict === "new-low" || d.verdict === "strong";
+  }).sort((a, b) => VERDICT_ORDER[a.verdict] - VERDICT_ORDER[b.verdict] || discountOf(b) - discountOf(a)).slice(0, 3);
 }
 
 // ---- rendering ----
@@ -132,8 +164,10 @@ function render() {
   resultLine.innerHTML = rows.length === total
     ? `Showing <b>all ${total} deals</b>, biggest discount first.`
     : `Showing <b>${rows.length} of ${total} deals</b>.`;
-  $("watch-count").textContent = String(watch.size);
+  // The count only shows once something is actually being watched.
+  $("watch-count").textContent = watch.size ? ` (${watch.size})` : "";
   $("deals-heading").textContent = state.cat ? catLabel(state.cat) : "All deals";
+  renderTop3();
 }
 
 function renderTicker() {
@@ -144,16 +178,23 @@ function renderTicker() {
 }
 
 function renderTop3() {
-  const top = [...DEALS]
-    .filter((d) => d.verdict === "new-low" || d.verdict === "strong")
-    .sort((a, b) => discountOf(b) - discountOf(a))
-    .slice(0, 3);
+  const top = topCandidates();
+  const section = document.querySelector(".top3");
+  // No top strip in the watchlist view — the watched list itself is the page.
+  section.hidden = top.length === 0 || state.watch;
+  if (top.length === 0) return;
+  const scope = state.cat ? " — " + catLabel(state.cat)
+    : state.q ? ` — “${state.q}”`
+    : state.store ? " — " + state.store : "";
+  $("top3-heading").textContent = "Best of the day" + scope;
   $("top3").innerHTML = top.map((d, i) => `
     <article class="top3-item">
-      <span class="top3-rank">${i + 1}. ${VERDICTS[d.verdict].label}</span>
+      <span class="top3-rank">${i + 1}</span>
+      ${verdictBadge(d)}
       <h3>${d.name}</h3>
       <p class="top3-price">${money(d.sale)}<span class="was">${money(d.was)}</span></p>
       <p class="top3-meta">${discountOf(d)}% off · ${d.store} · checked ${CHECKED_DATE}</p>
+      <a class="top3-link" href="${d.link}" target="_blank" rel="noopener">See it at ${d.store}</a>
     </article>`).join("");
 }
 
@@ -233,7 +274,6 @@ $("deal-count").textContent = DEALS.length + " deals";
 buildControls();
 syncControls();
 renderTicker();
-renderTop3();
 render();
 renderCompare();
 if (boot.expand) {
